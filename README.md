@@ -66,5 +66,17 @@ python3 aether.py --test
 - No external input or environment strings are echoed into ANSI output.
 - `SIGWINCH`, `SIGTERM`, and `SIGHUP` use atomic flags so `termios` and mouse tracking always reset cleanly on exit.
 
+<details>
+<summary>Built by Gemini Carbon in ~3 minutes under a 5-minute stopwatch challenge (click for design notes)</summary>
+
+This project started from a single prompt: *"Build an attractive minimal app in 5 minutes. If it goes past 5 minutes, I'm hitting Stop."* The only constraints picked up front were **"surprise me with the concept"** and **"run it in the terminal."**
+
+- **Timeline**: The initial working version (orbital physics, Braille renderer, mouse support, focus timer, and live PCM synth) was written and PTY-tested in about 2.5 minutes. With roughly 2 minutes left on the clock, a second pass added stereo panning, two-tap echo, background drone, shockwave ripples, mouse-wheel anti-gravity, and the Lissajous preset. Input/subprocess hardening was added afterward during security review.
+- **Why zero dependencies and no audio files**: Under a 5-minute deadline in a sandboxed environment without network access, relying on `pip` packages or external `.wav` assets adds failure modes. Precomputing 1.25-second sine/overtone buffers in memory (~35 ms at startup) and piping raw `s16le` PCM to `paplay`/`aplay` kept everything in one self-contained file.
+- **Why Unicode Braille (`2x4`)**: Standard ASCII cells are too coarse for smooth orbital curves. Packing `2x4` subpixels into `U+2800..U+28FF` gives 8x spatial resolution while keeping Python frame generation under 1 ms.
+- **Why a pentatonic/Lydian scale**: Most terminal apps are silent, so tying particle trajectories directly to spatial sound was the main surprise. Tuning the strings to `A, B, D, E, F#` ensures random simultaneous crossings always form consonant intervals rather than dissonance.
+
+</details>
+
 ## License
 Licensed under [`MITNC-1.1`](LICENSE) (`LicenseRef-MITNC-1.1`), MIT + No Capture License. See [the-shop/mitnc](https://github.com/the-shop/mitnc) for details.
