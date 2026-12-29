@@ -738,11 +738,8 @@ class AetherApp:
         left_top = f" ✦ A E T H E R   {scene_name} · {pal_name}{focus_str}"
         right_top = f"{grav_str}  │  {snd_label}  │  {len(self.particles):3d} pts "
         pad = max(1, w - len(left_top) - len(right_top))
-        top_bar = (
-            f"\x1b[38;2;185;200;230m\x1b[48;2;13;16;24m"
-            f"{left_top}{' ' * pad}{right_top}"[:w]
-            + "\x1b[0m"
-        )
+        top_text = f"{left_top}{' ' * pad}{right_top}"[:w].ljust(w)
+        top_bar = f"\x1b[38;2;185;200;230m\x1b[48;2;13;16;24m{top_text}\x1b[0m"
         out_lines.append(top_bar + "\r\n")
 
         star_col = "\x1b[38;2;130;225;255m" if repel else "\x1b[38;2;255;242;185m"
